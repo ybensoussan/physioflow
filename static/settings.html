@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings – PhysioFlow</title>
+  <link rel="stylesheet" href="/css/reset.css">
+  <link rel="stylesheet" href="/css/main.css">
+  <script src="/js/theme.js"></script>
+  <script src="/js/i18n.js"></script>
+  <style>
+    .settings-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) * 1.5);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .settings-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+    .provider-option {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 0.75rem;
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .provider-option:hover { background: var(--hover-soft); }
+    .provider-option.selected {
+      border-color: var(--brand);
+      background: var(--hover-soft);
+    }
+    .provider-radio {
+      width: 1.25rem;
+      height: 1.25rem;
+      accent-color: var(--brand);
+      flex-shrink: 0;
+    }
+    .provider-info { flex: 1; }
+    .provider-name { font-weight: 600; margin-bottom: 0.2rem; }
+    .provider-desc { font-size: 0.85rem; color: var(--muted); }
+    .settings-page { max-width: 640px; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="site-logo">
+      <svg class="site-logo-icon" width="26" height="26" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="4" fill="currentColor"/><path d="M10 3h6v7h7v6h-7v7h-6v-7H3v-6h7z" fill="white"/></svg>
+      Physio<span>Flow</span>
+    </a>
+    <nav class="header-nav">
+      <a href="/plans.html" class="btn btn-ghost" style="gap:.4rem">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        <span data-i18n="nav.plans">Plans</span>
+      </a>
+      <a href="/add.html" class="btn btn-primary btn-sm">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span data-i18n="nav.addExercise">Add Exercise</span>
+      </a>
+      <button class="lang-toggle" onclick="setLang(getLang()==='en'?'nl':'en')">
+        <span class="lang-en">EN</span><span class="lang-sep">|</span><span class="lang-nl">NL</span>
+      </button>
+      <label class="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+        <input type="checkbox" id="theme-toggle-btn">
+        <span class="theme-toggle-track">
+          <svg class="toggle-icon toggle-sun" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2.5" fill="currentColor"/><path d="M8 1.5V3M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span class="theme-toggle-thumb"></span>
+          <svg class="toggle-icon toggle-moon" viewBox="0 0 16 16"><path d="M13.5 10A5.5 5.5 0 0 1 6 2.5a.49.49 0 0 0-.6-.65A6 6 0 1 0 14.15 10.5a.49.49 0 0 0-.65-.5z" fill="currentColor"/></svg>
+        </span>
+      </label>
+    </nav>
+  </div>
+</header>
+
+<main class="page-container">
+  <div class="page-header">
+    <h1 class="page-title" data-i18n="settings.title">AI Settings</h1>
+  </div>
+
+  <div class="settings-page">
+
+    <div class="settings-section">
+      <h2 class="settings-title" data-i18n="settings.provider">AI Provider</h2>
+      <p style="margin-bottom:1.25rem;font-size:.9rem;color:var(--muted)">
+        Choose which AI provider to use for exercise translation.
+      </p>
+
+      <div>
+        <div class="provider-group">
+          <label class="provider-option" data-provider="anthropic">
+            <input type="radio" name="ai_provider" value="anthropic" class="provider-radio">
+            <div class="provider-info">
+              <div class="provider-name" data-i18n="settings.anthropic">Anthropic (Claude)</div>
+              <div class="provider-desc">Precise, clinically-aware translations using Claude.</div>
+            </div>
+          </label>
+          <div class="form-group" style="padding-left:2.25rem">
+            <label class="form-label" style="font-size:.8rem">Anthropic API Key</label>
+            <input type="password" id="anthropic-key" class="form-input" placeholder="sk-ant-…">
+          </div>
+        </div>
+
+        <div class="provider-group" style="margin-top:1.5rem">
+          <label class="provider-option" data-provider="gemini">
+            <input type="radio" name="ai_provider" value="gemini" class="provider-radio">
+            <div class="provider-info">
+              <div class="provider-name" data-i18n="settings.gemini">Google Gemini</div>
+              <div class="provider-desc">Fast and cost-effective translations using Gemini.</div>
+            </div>
+          </label>
+          <div class="form-group" style="padding-left:2.25rem">
+            <label class="form-label" style="font-size:.8rem">Gemini API Key</label>
+            <input type="password" id="gemini-key" class="form-input" placeholder="AIza…">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <h2 class="settings-title" data-i18n="settings.model">Model</h2>
+      <p style="margin-bottom:1rem;font-size:.9rem;color:var(--muted)">
+        Select the model to use. Click <strong>Load Models</strong> after entering your API key.
+      </p>
+      <div style="display:flex;gap:.75rem;align-items:center">
+        <select id="model-select" class="form-select" style="flex:1">
+          <option value="">— default —</option>
+        </select>
+        <button id="load-models-btn" class="btn btn-secondary">Load Models</button>
+      </div>
+      <p id="model-status" style="font-size:.8rem;color:var(--muted);margin-top:.5rem"></p>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end">
+      <button id="save-settings-btn" class="btn btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <span data-i18n="settings.save">Save Settings</span>
+      </button>
+    </div>
+
+  </div>
+</main>
+
+<div id="toast-container" class="toast-container"></div>
+
+<script src="/js/api.js"></script>
+<script>
+  function toast(msg, type = '') {
+    const el = document.createElement('div');
+    el.className = 'toast' + (type ? ' ' + type : '');
+    el.textContent = msg;
+    document.getElementById('toast-container').appendChild(el);
+    setTimeout(() => el.remove(), 3000);
+  }
+
+  (async () => {
+    const saveBtn       = document.getElementById('save-settings-btn');
+    const providerOpts  = document.querySelectorAll('.provider-option');
+    const antKeyInput   = document.getElementById('anthropic-key');
+    const gemKeyInput   = document.getElementById('gemini-key');
+    const modelSelect   = document.getElementById('model-select');
+    const loadModelsBtn = document.getElementById('load-models-btn');
+    const modelStatus   = document.getElementById('model-status');
+    let savedModel = '';
+
+    function updateSelection(provider) {
+      providerOpts.forEach(opt => {
+        const match = opt.dataset.provider === provider;
+        opt.classList.toggle('selected', match);
+        if (match) opt.querySelector('input').checked = true;
+      });
+    }
+
+    function populateModelSelect(models, current) {
+      modelSelect.innerHTML = '<option value="">— default —</option>';
+      models.forEach(m => {
+        const opt = document.createElement('option');
+        opt.value = m.id;
+        opt.textContent = m.name || m.id;
+        if (m.id === current) opt.selected = true;
+        modelSelect.appendChild(opt);
+      });
+    }
+
+    async function loadModels() {
+      loadModelsBtn.disabled = true;
+      modelStatus.textContent = 'Loading models…';
+      try {
+        const models = await api.getModels();
+        populateModelSelect(Array.isArray(models) ? models : [], savedModel);
+        modelStatus.textContent = `${(Array.isArray(models) ? models : []).length} model(s) available.`;
+      } catch (err) {
+        modelStatus.textContent = 'Failed: ' + err.message;
+      } finally {
+        loadModelsBtn.disabled = false;
+      }
+    }
+
+    // Load current settings
+    try {
+      const settings = await api.getSettings();
+      if (settings.ai_provider) updateSelection(settings.ai_provider);
+      if (settings.anthropic_api_key) antKeyInput.value = settings.anthropic_api_key;
+      if (settings.gemini_api_key) gemKeyInput.value = settings.gemini_api_key;
+      if (settings.model) {
+        savedModel = settings.model;
+        const opt = document.createElement('option');
+        opt.value = savedModel;
+        opt.textContent = savedModel;
+        opt.selected = true;
+        modelSelect.appendChild(opt);
+      }
+    } catch (err) {
+      toast('Failed to load settings', 'error');
+    }
+
+    providerOpts.forEach(opt => {
+      opt.addEventListener('click', () => updateSelection(opt.dataset.provider));
+    });
+
+    loadModelsBtn.addEventListener('click', loadModels);
+
+    saveBtn.addEventListener('click', async () => {
+      const provider = document.querySelector('input[name="ai_provider"]:checked')?.value || 'anthropic';
+      const antKey = antKeyInput.value.trim();
+      const gemKey = gemKeyInput.value.trim();
+      const model  = modelSelect.value;
+
+      saveBtn.disabled = true;
+      try {
+        await api.saveSettings({
+          ai_provider: provider,
+          anthropic_api_key: antKey,
+          gemini_api_key: gemKey,
+          model,
+        });
+        savedModel = model;
+        toast(t('settings.saved'));
+      } catch (err) {
+        toast(err.message, 'error');
+      } finally {
+        saveBtn.disabled = false;
+      }
+    });
+  })();
+</script>
+</body>
+</html>

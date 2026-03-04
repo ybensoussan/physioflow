@@ -1,0 +1,17 @@
+services:
+  physio:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - physio-data:/app/data
+      - physio-uploads:/app/uploads
+    environment:
+      PORT: "8080"
+      DB_PATH: "/app/data/physio.db"
+      UPLOADS_DIR: "/app/uploads"
+    restart: unless-stopped
+
+volumes:
+  physio-data:
+  physio-uploads:
